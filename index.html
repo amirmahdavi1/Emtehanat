@@ -15,6 +15,7 @@
   <header>
     <h1>آکادمی امتحانات پایان‌ترم</h1>
     <p>پیشخوان مطالعه تا ۱۹ دی</p>
+    <p><a href="exam-motion.html" style="color:inherit">موشن‌گرافی درس‌ها</a></p>
   </header>
   <section aria-labelledby="progress-heading">
     <h2 id="progress-heading">پیشرفت مطالعه</h2>
@@ -102,6 +103,10 @@ courses.forEach((course, index) => {
   const link = document.createElement('a');
   link.href = course.path;
   link.textContent = course.label;
+  const motion = document.createElement('a');
+  const courseCodes = {'qeraat.html':'qeraat', 'zaban-quran.html':'zaban', 'lessons/interdisciplinary.html':'interdisciplinary', 'balaghat-2.html':'balaghat', 'translation-quiz.html':'translation', 'research-centers.html':'research', 'lessons/contemporary-quran/study.html':'contemporary', 'fiqh-al-hadith/study.html':'fiqh', 'family-population/study.html':'family'};
+  motion.href = 'exam-motion.html?course=' + courseCodes[course.path];
+  motion.textContent = 'تماشای موشن‌گرافی';
   const label = document.createElement('label');
   const checkbox = document.createElement('input');
   checkbox.type = 'checkbox';
@@ -114,7 +119,7 @@ courses.forEach((course, index) => {
     updateProgress();
   });
   label.append(checkbox, ' مطالعه انجام شد');
-  section.append(heading, description, link); if(course.exam){const exam=document.createElement('a');exam.href=course.exam;exam.textContent='آزمون جامع تشریحی';section.append(exam);} section.append(label);
+  section.append(heading, description, link, motion); if(course.exam){const exam=document.createElement('a');exam.href=course.exam;exam.textContent='آزمون جامع تشریحی';section.append(exam);} section.append(label);
   section.dataset.search=course.title+" "+course.description; root.append(section);
 });
 updateProgress();

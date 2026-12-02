@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>موشن‌گرافی درس‌ها | آکادمی امتحانات</title>
+  <link rel="stylesheet" href="exam-motion.css">
+  <script type="module" src="exam-motion.js"></script>
+</head>
+<body class="motion-page">
+  <header class="motion-bar"><a href="index.html">آکادمی امتحانات</a></header>
+  <main class="motion-shell">
+    <div class="motion-intro">
+      <h1>موشن‌گرافی امتحانات پایان‌ترم</h1>
+      <p>درس را انتخاب کن. مثال را دنبال کن و قبل از نمایش پاسخ، سؤال پایانی را جواب بده.</p>
+    </div>
+    <div class="motion-layout">
+      <aside aria-label="فهرست ویدئوها">
+        <label for="motion-course">درس</label>
+        <select id="motion-course"></select>
+        <nav id="motion-topics" aria-label="مبحث‌ها"></nav>
+      </aside>
+      <section id="motion-stage" aria-live="polite" aria-label="ویدئوی مبحث"></section>
+    </div>
+  </main>
+</body>
+</html>
