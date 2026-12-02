@@ -8,7 +8,7 @@
     body{font-family:Tahoma,sans-serif;background:#f4f7f8;color:#183333;margin:0;line-height:2}main{max-width:850px;margin:auto;padding:24px}header{background:#164e48;color:white;padding:24px;border-radius:18px}section{background:white;border-radius:14px;padding:18px;margin:14px 0}small{color:#567}progress{width:100%;accent-color:#164e48}button{padding:8px;border:1px solid #bbb;border-radius:8px;background:white}
     a { color: #164e48; }
     section a { display: block; margin-bottom: .5rem; padding:10px 14px; background:#edf5f3; border-radius:10px; text-decoration:none; } section a:focus-visible{outline:3px solid #b7791f} @media(max-width:600px){main{padding:12px}header{padding:18px}h1{font-size:1.4rem}section{padding:14px}}
-  </style>
+  #courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#courses section{margin:0;border:1px solid #dce7e4}#courses h2{font-size:1.1rem;margin-top:0}#courses p{font-size:.9rem;color:#456}#courses label{font-size:.9rem}#search{box-sizing:border-box;width:100%;padding:12px;border:1px solid #b8cbc5;border-radius:10px;font:inherit} @media(max-width:600px){#courses{grid-template-columns:1fr}} </style>
 </head>
 <body>
 <main>
@@ -21,7 +21,7 @@
     <progress id="p" value="0" aria-labelledby="progress-heading"></progress>
     <p id="status" role="status"></p>
   </section>
-  <div id="courses"></div>
+  <section><label for="search">جست‌وجوی درس</label><input id="search" type="search" placeholder="نام درس را وارد کنید"></section><div id="courses"></div><p id="empty" hidden>درسی یافت نشد.</p>
 </main>
 <script>
 // Preserve course order because earlier versions saved completion by index.
@@ -115,9 +115,10 @@ courses.forEach((course, index) => {
   });
   label.append(checkbox, ' مطالعه انجام شد');
   section.append(heading, description, link); if(course.exam){const exam=document.createElement('a');exam.href=course.exam;exam.textContent='آزمون جامع تشریحی';section.append(exam);} section.append(label);
-  root.append(section);
+  section.dataset.search=course.title+" "+course.description; root.append(section);
 });
 updateProgress();
+const normalize=s=>s.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ').trim();document.getElementById('search').addEventListener('input',e=>{const q=normalize(e.target.value);let count=0;for(const s of root.children){s.hidden=!normalize(s.dataset.search).includes(q);if(!s.hidden)count++}document.getElementById('empty').hidden=count!==0});
 </script>
 </body>
 </html>
