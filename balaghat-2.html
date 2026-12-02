@@ -28,7 +28,7 @@
   <p>مرور علم بیان و ۴۳ سؤال چهارگزینه‌ای از درس‌های ۱۳ تا ۱۶ جزوهٔ ۱۷ صفحه‌ای.</p>
   <label for="unit">مبحث آزمون</label>
   <select id="unit"></select>
-  <div id="notes"></div>
+  <div id="notes"></div><section><h2>فلش‌کارت مبحث</h2><label>انتخاب مبحث <select id="flashUnit"></select></label><p id="flashCount"></p><p id="flashFront"></p><p id="flashBack" hidden></p><button id="flashFlip" type="button">نمایش پاسخ</button><button id="flashNext" type="button">کارت بعدی</button></section>
   <form id="quiz">
     <div id="questions"></div>
     <button type="submit">تصحیح و نمایش پاسخ</button>
@@ -538,6 +538,6 @@ form.addEventListener('submit', (event) => {
   score.focus();
 });
 render();
-</script>
+const flashUnit=document.getElementById('flashUnit');units.forEach((u,i)=>flashUnit.add(new Option(u.title,i)));let flashIndex=0;function flashRender(){const cards=units[+flashUnit.value].qs;const q=cards[flashIndex];document.getElementById('flashCount').textContent=(flashIndex+1)+' از '+cards.length;document.getElementById('flashFront').textContent=q[0];const back=document.getElementById('flashBack');back.textContent=q[1]+' — '+q[5]+' (ص '+q[6]+')';back.hidden=true}flashUnit.onchange=()=>{flashIndex=0;flashRender()};document.getElementById('flashFlip').onclick=()=>{const b=document.getElementById('flashBack');b.hidden=!b.hidden};document.getElementById('flashNext').onclick=()=>{flashIndex=(flashIndex+1)%units[+flashUnit.value].qs.length;flashRender()};flashRender();</script>
 </body>
 </html>
