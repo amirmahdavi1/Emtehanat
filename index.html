@@ -73,7 +73,8 @@ const courses = [
     "description": "۲۰ بستهٔ تشریحی تا پایان درس ۱۷ در صفحهٔ ۱۹۹",
     "path": "https://github.com/amirmahdavi1/Emtehanat/blob/main/fiqh-al-hadith/README.md",
     "label": "فهرست بسته‌های فقه‌الحدیث"
-  }
+  },
+  {"title":"دانش خانواده و جمعیت","description":"۱۴ بسته درسی از فایل ۱۵۰ صفحه‌ای؛ منبع ناقص است","path":"family-population/study.html","label":"جزوه، فلش‌کارت و آزمون","exam":"family-population/exam.html"}
 ];
 const storageKey = 'emtehanat-v1';
 const root = document.getElementById('courses');
@@ -113,7 +114,7 @@ courses.forEach((course, index) => {
     updateProgress();
   });
   label.append(checkbox, ' مطالعه انجام شد');
-  section.append(heading, description, link, label);
+  section.append(heading, description, link); if(course.exam){const exam=document.createElement('a');exam.href=course.exam;exam.textContent='آزمون جامع تشریحی';section.append(exam);} section.append(label);
   root.append(section);
 });
 updateProgress();
